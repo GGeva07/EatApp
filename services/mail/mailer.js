@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 
 //handler
-import { HandRepositoriesAsync } from "../utils/handlers/handlerAsync.js";
+import { HandRepositoriesAsync } from "../../utils/handlers/handlerAsync.js";
 
 const transporter = nodemailer.createTransport({
   service: process.env.EMAIL_SERVICE || "smtp.gmail.com",

@@ -5,9 +5,9 @@ import { HandError } from "../../utils/handlers/handlerError.js";
 import { HandControllersAsync } from "../../utils/handlers/handlerAsync.js";
 
 //services
-import { mailer } from "../../services/mailer.js";
-import { Hash } from "../../services/hasher.js";
-import { generateToken } from "../../services/generateToken.js";
+import { mailer } from "../../services/mail/mailer.js";
+import { Hash } from "../../utils/common/hasher.js";
+import { generateToken } from "../../utils/common/generateToken.js";
 import adminRepository from "../../repositories/admin/adminRepository.js";
 import { where } from "sequelize";
 

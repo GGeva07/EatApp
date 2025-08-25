@@ -6,7 +6,7 @@ import { HandError } from "../../utils/handlers/handlerError.js";
 import { HandControllersAsync } from "../../utils/handlers/handlerAsync.js";
 
 //services
-import { saveIMG } from "../../services/imgSaver.js";
+import { saveIMG } from "../../utils/common/imgSaver.js";
 import { where } from "sequelize";
 
 export const index = HandControllersAsync(async (req, res) => {

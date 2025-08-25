@@ -2,19 +2,23 @@ import "./config/config.js";
 import express from "express";
 import { engine } from "express-handlebars";
 import path from "path";
-
 import flash from "connect-flash";
 import session from "express-session";
 
 //Imports propios
-import { projectRoot } from "./utils/Paths.js";
+//context
 import context from "./config/context/AppContext.js";
-import { CreateAdmin } from "./controllers/authentification/AuthenticationController.js";
-import { Equals } from "./utils/helpers/Compare.js";
+
+//database base admin
+import { CreateAdmin } from "./controllers/auth/AuthenticationController.js";
+
 //routes
 import { routes } from "./routes/index.js";
-import { GetSection } from "./utils/helpers/Section.js";
 
+//utils
+import { projectRoot } from "./utils/common/Paths.js";
+import { GetSection } from "./utils/helpers/Section.js";
+import { Equals } from "./utils/helpers/Compare.js";
 import { formatDate } from "./utils/helpers/date.js";
 
 const app = express();
@@ -89,8 +93,6 @@ app.use((req, res, next) => {
 
 //Routes
 routes(app);
-
-//app.use(multer({ storage: UserMulter }).single("UserProfilePhoto"));
 
 //404
 app.use((req, res, next) => {

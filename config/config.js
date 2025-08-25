@@ -1,4 +1,4 @@
-import { projectRoot } from "../utils/Paths.js";
+import { projectRoot } from "../utils/common/Paths.js";
 import path from "path";
 import dotenv from "dotenv";
 

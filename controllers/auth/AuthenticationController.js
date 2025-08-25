@@ -1,11 +1,11 @@
 import context from "../../config/context/AppContext.js";
-import { mailer } from "../../services/mailer.js";
+import { mailer } from "../../services/mail/mailer.js";
 import bcrypt from "bcrypt";
 import path from "path";
 import { Op } from "sequelize";
 import { promisify } from "util";
 import { randomBytes } from "crypto";
-import { Hash } from "../../services/hasher.js";
+import { Hash } from "../../utils/common/hasher.js";
 import { AdminRepository } from "../../repositories/index.js";
 import ClientRepository from "../../repositories/clients/ClientRepository.js";
 export function GetLogIn(req, res, next) {

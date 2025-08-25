@@ -11,11 +11,11 @@ import {
   PostSignUpClient_Delivery,
   PostForgotPassword,
   GetResetPassword,
-  PostResetPassword, 
-  //PostDisableAccount, 
+  PostResetPassword,
+  //PostDisableAccount,
   UpdatePassword,
-   GetLogInWithoutAuth
-} from "../../controllers/authentification/AuthenticationController.js";
+  GetLogInWithoutAuth,
+} from "../../controllers/auth/AuthenticationController.js";
 
 //middlewares
 import {
@@ -28,7 +28,7 @@ const router = express.Router();
 
 router.get("/", isAuthLogin, GetLogIn);
 router.post("/", isAuthLogin, PostLogIn);
-router.get("/user/logOutWithoutAuth", GetLogInWithoutAuth)
+router.get("/user/logOutWithoutAuth", GetLogInWithoutAuth);
 router.get("/user/logOut", LogOut);
 
 router.get(
@@ -44,7 +44,12 @@ router.post(
 );
 
 router.get("/user/signUp-business", isAuthLogin, GetSignUpBusiness);
-router.post("/user/signUp-business", isAuthLogin, saveBusinessLogo.single("BusinessLogo"), PostSignUpBusiness);
+router.post(
+  "/user/signUp-business",
+  isAuthLogin,
+  saveBusinessLogo.single("BusinessLogo"),
+  PostSignUpBusiness
+);
 
 //router.post("/user/disableAccount", isAuthLogin, PostDisableAccount);
 
