@@ -1,0 +1,130 @@
+<a href="/client/home" class="btn mt-5" style="float: inline-start;">
+  <img src="\assets\imgs\site\svg\arrow_back_ios_50dp_982B2B_FILL0_wght400_GRAD0_opsz48.svg" alt="">
+</a>
+
+<div class="row w-100 m-auto justify-content-center ">
+  <h3 class="fw-bold text-center">MI PERFIL</h3>
+</div>
+
+<div class="container mt-5" style="max-width: 700px;">
+  <div class="accordion" id="profileAccordion">
+    <div class="accordion-item shadow-sm" style="border:none; border-bottom: 0.5px solid #7d7d7d98;">
+      <h3 class="accordion-header" id="headingProfile">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#collapseProfile" aria-expanded="false" aria-controls="collapseProfile">
+          Editar Perfil
+        </button>
+      </h3>
+      <div id="collapseProfile" class="accordion-collapse collapse" aria-labelledby="headingPorfile"
+        data-bs-parent="#profileAccordion">
+        <div class="accordion-body">
+          <form action="/client/profile" method="POST" enctype="multipart/form-data">
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="firstName" class="form-label">Nombre</label>
+                <div class="input-group">
+                  <span class="input-group-text  mb-3"><i class="bi bi-person"></i></span>
+                  <input type="text" class="form-control mb-3" name="FirstName" id="firstName" value="{{user.name}}">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="lastName" class="form-label">Apellido</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                  <input type="text" class="form-control" id="lastName" name="LastName" value="{{user.lastName}}">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="username" class="form-label">Usuario</label>
+                <div class="input-group">
+                  <span class="input-group-text">@</span>
+                  <input type="text" class="form-control" id="username" name="UserName" value="{{user.userName}}">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Correo</label>
+                <div class="input-group">
+                  <span class="input-group-text  mb-3"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control mb-3" id="email" name="Email" value="{{uEmail.email}}">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Numero de Telefono</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                  <input type="tel" class="form-control" id="phone" name="PhoneNumber" value="{{user.phoneNumber}}">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="photo" class="form-label">Foto de perfil</label>
+                  <input type="file" class="form-control" id="photo" name="ProfilePhoto">
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark btn-md">
+              <i class="bi bi-person-check"></i> Editar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item shadow-sm" style="border:none; border-top:black;">
+      <h3 class="accordion-header" id="headingPassword">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#collapsePassword" aria-expanded="false" aria-controls="collapsePassword">
+          Editar Contraseña
+        </button>
+      </h3>
+      <div id="collapsePassword" class="accordion-collapse collapse" aria-labelledby="headingPasswrod"
+        data-bs-parent="#profileAccordion">
+        <div class="accordion-body">
+          <form action="/user/changePassword" method="POST">
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña Actual</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" class="form-control" id="password" name="CurrentPassword" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Nueva Contraseña</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" class="form-control" id="confirmPassword" name="NewPassword" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirmacion de contraseña</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" class="form-control" id="confirmPassword" name="ConfirmNewPassword" required>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between gap-2 flex-wrap mt-4 mb-2">
+              <a href="/user/forgotPassword" class="h6 text-decoration-none text-danger">
+                <i class="bi bi-question-circle"></i> Olvidaste tu contraseña?
+              </a>
+            </div>
+
+            <button type="submit" class="btn btn-dark btn-md">
+              <i class="bi bi-person-check"></i> Editar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{#section "scripts"}}
+<script src="/assets/JavaScript/accounts.js"></script>
+{{/section}}
