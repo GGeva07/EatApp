@@ -1,5 +1,5 @@
 import ClientRoutes from "./clients/index.js";
-import AuthenticationRoutes from "./authentification/AuthenticationRoutes.js";
+import AuthenticationRoutes from "./auth/AuthenticationRoutes.js";
 import DeliveryRoutes from "./delivery/DeliveryRoutes.js";
 import StoreRoutes from "./stores/indexStoreRoutes.js";
 import AdminRoutes from "./admin/indexAdminRoutes.js";
@@ -7,7 +7,7 @@ import AdminRoutes from "./admin/indexAdminRoutes.js";
 //midlewares
 import setLayout from "../middlewares/setLayout.js";
 import isAuth from "../middlewares/isAuthenticated.js";
-import errorHandler from "../middlewares/errorHandler.js";
+import errorHandler from "../middlewares/errorMidleware.js";
 
 export const routes = (app) => {
   app.use(errorHandler);

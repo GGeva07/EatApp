@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { projectRoot } from "../Paths.js";
+import { projectRoot } from "../common/Paths.js";
 import multer from "multer";
 import { v4 as guidV4 } from "uuid";
 

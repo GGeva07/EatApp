@@ -1,5 +1,5 @@
 import Sequelize from "sequelize";
-import { projectRoot } from "../../utils/Paths.js";
+import { projectRoot } from "../../utils/common/Paths.js";
 import path from "path";
 
 let connection;

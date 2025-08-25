@@ -1,5 +1,5 @@
 import path from "path";
-import { HandRepositoriesAsync } from "../utils/handlers/handlerAsync.js";
+import { HandRepositoriesAsync } from "../handlers/handlerAsync.js";
 
 export const saveIMG = HandRepositoriesAsync(async (file) => {
   if (typeof file === "string") {

@@ -3,7 +3,7 @@ import { HandControllersAsync } from "../../utils/handlers/handlerAsync.js";
 import { HandError } from "../../utils/handlers/handlerError.js";
 
 //helper
-import { saveIMG } from "../../services/imgSaver.js";
+import { saveIMG } from "../../utils/common/imgSaver.js";
 import toTitleCase from "../../utils/helpers/changerCase.js";
 
 export const index = HandControllersAsync(async (req, res) => {
