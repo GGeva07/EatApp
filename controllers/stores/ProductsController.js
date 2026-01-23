@@ -19,7 +19,7 @@ export const index = HandControllersAsync(async (req, res) => {
 
   const products = data.map((cat) => cat.dataValues);
 
-  return res.render("storeViews/products/index", {
+  return res.render("stores/products/index", {
     title: "My Products",
     user: req.user,
     store,
@@ -44,7 +44,7 @@ export const createProductForm = HandControllersAsync(async (req, res) => {
   );
   const categorias = categories.map((cat) => cat.dataValues);
 
-  return res.render("storeViews/products/create", {
+  return res.render("stores/products/create", {
     title: "Create Product",
     user: req.user,
     store,
@@ -109,7 +109,7 @@ export const editProductForm = HandControllersAsync(async (req, res) => {
     store.id
   );
   const categorias = categories.map((cat) => cat.dataValues);
-  return res.render("storeViews/products/create", {
+  return res.render("stores/products/create", {
     title: "Editar Producto",
     user: req.user,
     store,

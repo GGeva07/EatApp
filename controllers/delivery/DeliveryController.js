@@ -29,7 +29,7 @@ export async function GetIndex(req, res, next) {
       return plain;
     });
 
-    res.render("deliveryViews/home", {
+    res.render("delivery/home", {
       "page-title": "Home",
       ordersList,
       hasOrders: ordersList.length > 0,
@@ -65,7 +65,7 @@ export async function GetOrderDetails(req, res) {
       return res.redirect("/delivery/home");
     }
 
-    res.render("deliveryViews/details", {
+    res.render("delivery/details", {
       "page-title": "Order Details",
       pedido: pedido.get({ plain: true }),
     });
@@ -92,7 +92,7 @@ export async function GetProfile(req, res, next) {
 
     const user = userCheck.dataValues;
     const uEmail = userEmail.dataValues;
-    res.render("deliveryViews/profile", {
+    res.render("delivery/profile", {
       uEmail,
       user,
       "page-title": "My Account",
@@ -140,7 +140,7 @@ export async function PostProfile(req, res, next) {
           userName: UserName,
           email: Email,
         },
-        { where: { id: req.user.id } }
+        { where: { id: req.user.id } },
       );
     }
     await context.Delivery.update(
@@ -151,7 +151,7 @@ export async function PostProfile(req, res, next) {
         userName: UserName,
         phoneNumber: PhoneNumber,
       },
-      { where: { userId: req.user.id } }
+      { where: { userId: req.user.id } },
     );
 
     req.flash("success", "Your profile was updated successfully");
@@ -185,20 +185,19 @@ export const completeOrder = HandControllersAsync(async (req, res) => {
   await StoreRepository.OrderRepository.update(
     pedidoId,
     { estado: "completado", fechaCompletado: new Date() },
-    { transaction }
+    { transaction },
   );
 
   await DeliveryRepository.updateDeliveryStatus(
     pedido.deliveryId,
     "disponible",
-    { transaction }
+    { transaction },
   );
 
   await transaction.commit();
 
-  const pedidoActualizado = await StoreRepository.OrderRepository.getOrderById(
-    pedidoId
-  );
+  const pedidoActualizado =
+    await StoreRepository.OrderRepository.getOrderById(pedidoId);
 
   if (!pedidoActualizado) HandError(400, "El pedido no ha podido ser asignado");
 
@@ -225,20 +224,19 @@ export const unassignDelivery = HandControllersAsync(async (req, res) => {
   await DeliveryRepository.updateDeliveryStatus(
     pedido.deliveryId,
     "disponible",
-    { transaction }
+    { transaction },
   );
 
   await StoreRepository.OrderRepository.update(
     pedidoId,
     { deliveryId: null, estado: "pendiente" },
-    { transaction }
+    { transaction },
   );
 
   await transaction.commit();
 
-  const pedidoActualizado = await StoreRepository.OrderRepository.getOrderById(
-    pedidoId
-  );
+  const pedidoActualizado =
+    await StoreRepository.OrderRepository.getOrderById(pedidoId);
   if (!pedidoActualizado) HandError(400, "El pedido no ha podido ser asignado");
 
   res.render("ruta/ruta del delivery", {

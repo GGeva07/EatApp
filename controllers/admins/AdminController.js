@@ -32,7 +32,7 @@ export const index = HandControllersAsync(async (req, res) => {
       user,
     };
   });
-  return res.render("adminViews/admins/index", {
+  return res.render("admins/admin/index", {
     title: "Administers",
     hasadmins: data.length > 0,
     admins: adminsUsers,
@@ -46,7 +46,7 @@ export const createForm = HandControllersAsync(async (req, res) => {
     HandError(403, "No tienes permisos para acceder a esta ruta");
   }
 
-  return res.render("adminViews/admins/create", {
+  return res.render("admins/admin/create", {
     title: "Create Admin",
     user: user,
   });
@@ -122,7 +122,7 @@ export const editForm = HandControllersAsync(async (req, res) => {
     return res.redirect("/admin/admins/home");
   }
 
-  return res.render("adminViews/admins/create", {
+  return res.render("admins/admin/create", {
     title: "Editing an Administrator",
     user,
     isEditing: true,
@@ -144,7 +144,7 @@ export const edit = HandControllersAsync(async (req, res) => {
     const data = await admin.adminRepository.findById(id);
     const adm = data.dataValues;
 
-    return res.render("adminViews/admins/create", {
+    return res.render("admins/admin/create", {
       adm,
       user: user,
       isEditing: true,

@@ -29,7 +29,7 @@ export const index = HandControllersAsync(async (req, res) => {
   const productosTotales =
     await StoreRepository.ProductsRepository.getAllProducts();
 
-  res.render("adminViews/home", {
+  res.render("admins/home", {
     title: "Admin DashBoard",
     ActiveStores: stores.activeUsers,
     InactiveStores: stores.inactiveUsers,
@@ -72,7 +72,7 @@ export const ClientsList = HandControllersAsync(async (req, res) => {
     };
   });
 
-  return res.render(`adminViews/clientList`, {
+  return res.render(`admins/clientList`, {
     title: "Client DashBoard",
     user,
     hasClients: clientes.length > 0,
@@ -107,7 +107,7 @@ export const deliveriesList = HandControllersAsync(async (req, res) => {
     };
   });
 
-  return res.render(`adminViews/deliveryList`, {
+  return res.render(`admins/deliveryList`, {
     title: "Delivery DashBoard",
     user,
     hasDeliveries: deliveriesProcessed.length > 0,
@@ -142,7 +142,7 @@ export const storesList = HandControllersAsync(async (req, res) => {
     };
   });
 
-  return res.render(`adminViews/storeList`, {
+  return res.render(`admins/storeList`, {
     title: "Store DashBoard",
     user,
     hasStores: storesProcessed.length > 0,

@@ -9,7 +9,7 @@ export async function GetAdresses(req, res) {
 
     const adressesPlain = adresses.map((a) => a.get({ plain: true }));
 
-    res.render("clientViews/adressesViews/home", {
+    res.render("clients/adressesViews/home", {
       pageTitle: "My Adresses",
       adressesList: adressesPlain,
       hasAdresses: adressesPlain.length > 0,
@@ -22,7 +22,7 @@ export async function GetAdresses(req, res) {
 }
 
 export async function GetCreateAdress(req, res) {
-  res.render("clientViews/adressesViews/create", {
+  res.render("clients/adressesViews/create", {
     pageTitle: "Add Adress",
     editMode: false,
   });
@@ -80,7 +80,7 @@ export async function GetEditAdress(req, res) {
       where: { usuarioId: req.user.id },
     });
     const adressList = adressResult.map((a) => a.dataValues);
-    res.render("clientViews/adressesViews/create", {
+    res.render("clients/adressesViews/create", {
       pageTitle: "Edit my Direction",
       directions: adressList,
       hasDirections: adressList.length > 0,

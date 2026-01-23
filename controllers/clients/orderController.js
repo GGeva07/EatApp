@@ -16,24 +16,23 @@ export const GenerateFacture = HandControllersAsync(async (req, res) => {
   if (carrito.length === 0)
     HandError(
       400,
-      "No se puede generar la factura porque el carrito se encuentra vacio"
+      "No se puede generar la factura porque el carrito se encuentra vacio",
     );
 
-  const objetoFa = await ClientRepository.OrderDetailsRepository.GenerarFactura(
-    carrito
-  );
+  const objetoFa =
+    await ClientRepository.OrderDetailsRepository.GenerarFactura(carrito);
 
   const factura = objetoFa.factura;
 
   const comercio = await StoreRepository.StoreRepository.findById(
-    factura.productos.comercioId
+    factura.productos.comercioId,
   );
 
   const data = await ClientRepository.clientRepository.getDirections(user.id);
 
   const direcciones = data.map((d) => d.dataValues);
 
-  res.render("clientViews/order/index", {
+  res.render("clients/order/index", {
     title: "Finalizar Compra",
     user,
     direcciones,
@@ -58,9 +57,8 @@ export const procesarPedido = HandControllersAsync(async (req, res) => {
     where: { userId: user.id },
   });
 
-  const factura = await ClientRepository.OrderDetailsRepository.GenerarFactura(
-    carrito
-  );
+  const factura =
+    await ClientRepository.OrderDetailsRepository.GenerarFactura(carrito);
 
   const { productos, subtotal, itbis, total } = factura.factura;
 

@@ -32,7 +32,7 @@ export const index = HandControllersAsync(async (req, res) => {
     };
   });
 
-  return res.render("adminViews/storesTypes/index", {
+  return res.render("admins/store/index", {
     title: "Store types managment",
     user: user,
     store,
@@ -46,7 +46,7 @@ export const createForm = HandControllersAsync(async (req, res) => {
   if (user.role !== "admin") {
     HandError(403, "No tienes permisos para acceder a esta ruta");
   }
-  return res.render("adminViews/storesTypes/create", {
+  return res.render("admins/store/create", {
     title: "Create a Store Type",
     user: user,
   });
@@ -81,7 +81,7 @@ export const create = HandControllersAsync(async (req, res) => {
     );
   req.flash("success", "A new store type has been created!!");
 
-  return res.redirect("/admin/storesTypes/home");
+  return res.redirect("/admin/store/home");
 });
 
 export const editForm = HandControllersAsync(async (req, res) => {
@@ -98,7 +98,7 @@ export const editForm = HandControllersAsync(async (req, res) => {
 
   if (!type) HandError(404, "Tipo de comercio no encontrado");
 
-  return res.render("adminViews/storesTypes/create", {
+  return res.render("admins/store/create", {
     title: "Editing a Store Type",
     isEditing: true,
     user: user,
@@ -134,7 +134,7 @@ export const edit = HandControllersAsync(async (req, res) => {
 
   req.flash("success", "A new store type has been edited!!");
 
-  return res.redirect("/admin/storesTypes/home");
+  return res.redirect("/admin/store/home");
 });
 
 export const deleteA = HandControllersAsync(async (req, res) => {
@@ -161,5 +161,5 @@ export const deleteA = HandControllersAsync(async (req, res) => {
 
   req.flash("success", "The store type has been deleted!!");
 
-  return res.redirect("/admin/storesTypes/home");
+  return res.redirect("/admin/store/home");
 });

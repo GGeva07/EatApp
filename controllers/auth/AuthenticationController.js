@@ -9,7 +9,7 @@ import { Hash } from "../../utils/common/hasher.js";
 import { AdminRepository } from "../../repositories/index.js";
 import ClientRepository from "../../repositories/clients/ClientRepository.js";
 export function GetLogIn(req, res, next) {
-  res.render("authenticationViews/login", {
+  res.render("auth/login", {
     "page-title": "Log In",
   });
 }
@@ -137,7 +137,7 @@ export async function GetSignUpBusiness(req, res, next) {
     );
     return res.redirect("/");
   }
-  res.render("authenticationViews/signUp-business", {
+  res.render("auth/signUp-business", {
     "page-title": "Sign Up",
     businessTypeList: businessTypes,
     hasBusinessTypes: businessTypes.length > 0,
@@ -214,7 +214,7 @@ export async function PostSignUpBusiness(req, res, next) {
 }
 
 export function GetSignUpClient_Delivery(req, res, next) {
-  res.render("authenticationViews/signUp-client-delivery", {
+  res.render("auth/signUp-client-delivery", {
     "page-title": "Sign Up",
     // layout: "LogInLayout",
   });
@@ -307,7 +307,7 @@ export async function PostSignUpClient_Delivery(req, res, next) {
 }
 
 export function GetForgotPassword(req, res, next) {
-  res.render("authenticationViews/forgotPassword", {
+  res.render("auth/forgotPassword", {
     "page-title": "Forgot Password",
   });
 }
@@ -515,7 +515,7 @@ export async function PostDisableAccount(req, res, next) {
 }
 */
 export function GetLogInWithoutAuth(req, res, next) {
-  res.render("authenticationViews/login", {
+  res.render("auth/login", {
     "page-title": "Log In",
   });
 }

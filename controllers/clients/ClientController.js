@@ -31,7 +31,7 @@ export async function GetHome(req, res, next) {
 
   "favoritos :>> ", favoritos;
   "user :>> ", user;
-  return res.render("clientViews/home", {
+  return res.render("clients/home", {
     "page-title": "Home/Client",
     businessTypeList: businessTypes.map((bt) => bt.get({ plain: true })),
     hasBusinessTypes: businessTypes.length > 0,
@@ -65,7 +65,7 @@ export async function GetStoresList(req, res, next) {
       where: result,
     });
 
-    res.render("clientViews/storesList", {
+    res.render("clients/storesList", {
       "page-title": "Stores",
       user: cliente,
       businessesList: businesses.map((b) => b.get({ plain: true })),
@@ -78,7 +78,7 @@ export async function GetStoresList(req, res, next) {
       "errors",
       "An error ocurred while trying to bring the businesses"
     );
-    return res.render("clientViews/home");
+    return res.render("clients/home");
   }
 }
 
@@ -98,7 +98,7 @@ export async function GetProfile(req, res, next) {
 
     const user = userCheck.dataValues;
     const uEmail = userEmail.dataValues;
-    res.render("clientViews/profile", {
+    res.render("clients/profile", {
       uEmail,
       user,
       "page-title": "My Account",

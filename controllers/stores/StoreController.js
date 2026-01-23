@@ -50,7 +50,7 @@ export const index = HandControllersAsync(async (req, res) => {
       user.id,
       "completado"
     );
-  return res.render("storeViews/home", {
+  return res.render("stores/home", {
     title: "My store",
     user: req.user,
     store: store,
@@ -76,7 +76,7 @@ export const StorePerfil = HandControllersAsync(async (req, res) => {
 
   if (!store) HandError(404, "Comercio no encontrado");
 
-  return res.render("storeViews/perfil", {
+  return res.render("stores/perfil", {
     title: "My perfil",
     user: req.user,
     store,

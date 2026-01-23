@@ -14,7 +14,7 @@ export const index = HandControllersAsync(async (req, res) => {
   const data = await admin.configRepository.getItbis();
   const ITBIS = data.dataValues;
 
-  res.render("adminViews/configs/index", {
+  res.render("admins/config/index", {
     title: "Admin itbis config",
     ITBIS,
   });
@@ -30,7 +30,7 @@ export const editForm = HandControllersAsync(async (req, res) => {
   const data = await admin.configRepository.getItbis();
   const ITBIS = data.dataValues;
 
-  res.render("adminViews/configs/edit", {
+  res.render("admins/config/edit", {
     title: "Editing admin itbis config",
     ITBIS,
   });

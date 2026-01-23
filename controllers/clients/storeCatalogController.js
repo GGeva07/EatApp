@@ -43,7 +43,7 @@ export const index = HandControllersAsync(async (req, res) => {
     return categoria;
   });
 
-  res.render("clientViews/store/index", {
+  res.render("clients/store/index", {
     title: "Catalogo de productos",
     hasCategorias: categorias.length > 0,
     categorias,

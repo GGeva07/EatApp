@@ -20,7 +20,7 @@ export const index = HandControllersAsync(async (req, res) => {
   );
   const categorias = categories.map((cat) => cat.dataValues);
 
-  return res.render("storeViews/categories/index", {
+  return res.render("stores/categories/index", {
     title: "Categories",
     user: req.user,
     store,
@@ -40,7 +40,7 @@ export const createCategoryForm = HandControllersAsync(async (req, res) => {
 
   if (!store) HandError(404, "Comercio no encontrado");
 
-  return res.render("storeViews/categories/create", {
+  return res.render("stores/categories/create", {
     title: "Create a new category",
     user: req.user,
     store,
@@ -82,7 +82,7 @@ export const editCategoryForm = HandControllersAsync(async (req, res) => {
   const categorias = category.dataValues;
   if (!category) HandError(404, "Categoria no encontrado");
 
-  return res.render("storeViews/categories/create", {
+  return res.render("stores/categories/create", {
     title: "Edit a category",
     user: user,
     isEditing: true,

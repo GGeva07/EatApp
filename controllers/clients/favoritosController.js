@@ -26,7 +26,7 @@ export const index = HandControllersAsync(async (req, res) => {
 
   if (!favoritos) HandError(404, "No tienes comercios favoritos agregados!");
 
-  res.render("clientViews/favorites/index", {
+  res.render("clients/favorites/index", {
     user: cliente,
     title: "Comercios Favoritos",
     favoritos,

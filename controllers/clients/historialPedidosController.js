@@ -29,7 +29,7 @@ export const index = HandControllersAsync(async (req, res) => {
     pedido.productos = detalles.length;
   }
 
-  res.render("clientViews/history/index", {
+  res.render("clients/history/index", {
     title: "Historial de pedidos",
     pedidos,
     hasPedidos: pedidos.length > 0,
@@ -88,7 +88,7 @@ export const verDetalle = HandControllersAsync(async (req, res) => {
 
   const productos = data.map((a) => a.dataValues);
 
-  res.render("clientViews/history/orderDetail", {
+  res.render("clients/history/orderDetail", {
     title: `Detalles del Pedido #${pedido.id}`,
     detalles,
     productos,
